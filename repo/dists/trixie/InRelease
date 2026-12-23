@@ -2,7 +2,7 @@
 Hash: SHA512
 
 Codename: trixie
-Date: Wed, 23 Dec 2026 09:05:00 UTC
+Date: Wed, 23 Dec 2026 09:05:05 UTC
 Architectures: amd64 arm64
 Components: main
 Description: cwadge/hiawatha-pkg
@@ -10,36 +10,36 @@ MD5Sum:
  72d78e927cb7ccf4dcdcf47a5be5a86e 711 main/binary-amd64/Packages
  c344380533127db24dc1abb7d3061ec9 490 main/binary-amd64/Packages.gz
  60b0806021d44505fd05c7d6164609fe 69 main/binary-amd64/Release
- df7868d724885ff4f422d49b4e2930d4 717 main/binary-arm64/Packages
- 92a2bf308ca3e12553992007f1f1fb09 491 main/binary-arm64/Packages.gz
+ 980440c57da45f37b5123d35b05a6274 711 main/binary-arm64/Packages
+ d09142b66882d2e49fe7e50c04774e1b 490 main/binary-arm64/Packages.gz
  9a7c9a709fdbb70f5cb78ad5ad2a748f 69 main/binary-arm64/Release
 SHA1:
  e488d6048181aa243276deac6687fe9ef8b6e593 711 main/binary-amd64/Packages
  8d9db6b28bea83425756a0276e9d99aca374bf97 490 main/binary-amd64/Packages.gz
  b09703b6cdfe9948b02ac1b57a7b6b58544f8e1f 69 main/binary-amd64/Release
- 70bcc461d05f26a17629a6032572dc5f2856a961 717 main/binary-arm64/Packages
- 0f9c33e10254d813bb4876c71ea4d0e31044e384 491 main/binary-arm64/Packages.gz
+ 031a8e2fbb7fde1356ab34f63e4ff08deb809d40 711 main/binary-arm64/Packages
+ 7315edaceccb5bfa0fa152de45fdbefe3a891877 490 main/binary-arm64/Packages.gz
  fc0a36b0325069a71a4fcd5263637c2e5dbc55b2 69 main/binary-arm64/Release
 SHA256:
  2d45bdb899c0e7d6dc8994b545d590e3b312dd49b0e6dda842981339aee173aa 711 main/binary-amd64/Packages
  a9067038b194588ebebaa5ae6a7c24651e918ef0dfdb1418932dff55bf50852b 490 main/binary-amd64/Packages.gz
  e2b46b50ef4e758ca76bb50354fa11a83c6193e24560a19400b5f365fad7d31a 69 main/binary-amd64/Release
- 75ebb155449437ef32fd68db0ceba05012b7d8e1d9e2cf700737d2d4965d98b9 717 main/binary-arm64/Packages
- 85101a44d0b00e8f22b3752b832fa67edc0a51d82fce0c3a4888a4f12f6f77e0 491 main/binary-arm64/Packages.gz
+ 00af41068c78b831c084a1aaba35266f1a86973724ea5d38709d0681d240074d 711 main/binary-arm64/Packages
+ 3488ed9fbe3e6678818116ea2954f7067a5a6a206acb8f692e963f08b76fa75d 490 main/binary-arm64/Packages.gz
  846881baddb82e63a38b10273bd5f9c40f92ced1b6d86427b57563f04868020c 69 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEeyyoPOVAaWxKyNKxgCdMOMyAzG4FAmsrjrwACgkQgCdMOMyA
-zG4t9A/+JMxo00CiUZiXJn3uy/uceUDRXcczSqIRrrCBhwzZeQoqGWa77Hk+PIOK
-s9Fc+EH51QS64cOaSoL9MhJEkAh9N3+1szc0ueDs9L0Emsic1x90Km+i9VAUxiY5
-3NQ2mMFe5VZqxUI5rNCp+Q4/W1cjd4eiRbdjtKlMA2PDPjBJk5S0Ef5j0yUs6oGP
-ww36b2D1gOEPN1a04q1uUlpf6k1RaZaPZE3F1MwhU0k53Pp32+fFe0ojrp855JvD
-P61sjn8WAtqXAO96rN7gGgzp+RbYb/guMUHQjt5JKyQNGdB/BdDCZ9AYKVYGHIvv
-tuhkkHLOFt28rIEYb9NLQdRp6S1Fpa8ynVHxu9zi+T1P6SUcaMdDYEV2WkQKuG0C
-i2fGE5ascEG13X5Ycwrp0QaPVpxzuI6ZEdzZIFrwy3DKrNOzHFHMRfTGeYyWfnFd
-UbdHbPVKDyBVN0TvWTkif21izAEbM4VIQ8wLlivfwZ2NWzy9mkJm31k6IxSLCfOa
-BzTHtgM+7mLx5X5dYOlHqe++Q2Q+CcvGK21Sctj5bdxqoFykPzJh2z1EERVDOHxa
-grF6Q1xXCFXp6uV2lYv8H+H+jbt0bksFblo1hSwp/2iIinFp0PFDcOnRuSpVHYi4
-GShYqOOT1mIFg2DEoR4tGGPUulZE+oC1UxW4LOA+3S6Cg9+3i+U=
-=tqrC
+iQIzBAEBCgAdFiEEeyyoPOVAaWxKyNKxgCdMOMyAzG4FAmsrjsEACgkQgCdMOMyA
+zG7a3BAAnNuxdkmqyYpdm6XdGVtUyfoL+mcEw+AfO7zA80NR72RAXvFBGgZkbGvW
+oiyaY8bxN6JVRK8GDV+gIpFFlQR+CXfZ9OAgMPAfkIqqPzpR6Y2qD/RIpLt36bSV
+oDvwQ4AwyuzpWYGVE1ytHWn94durUK6lc2togFerPxK7iD2aTMGl65h8KRGNs5pJ
+qTqxawlx77PPVh+n23t15z2p7kemdIdHdMqfOIvAkULV31F4l+LoA3bWD5h6dybu
+qxSj0+v+pkWJkeAHTrkHSQPhy1/1j7N3ClljMH29MC2i5RACPiC4/xcrLNdKRCFq
+T9bhsJEcVNpndmFH7aW5MsSESenLpmR6ctlY/vgNYeYyq6cmDCMosXWDUhX6G4wA
+pr9CGBkg4ER1dMgrmyXONUJTXei5YqLF0+/DYVnBqeoF5J+KY4cLryYWoxnsKMYa
+J3JN1gTw01WJKgn+AnPuHuwmzlZfjj6xJakRqWYMe6Hs1j93LwqVoapa4Bo9jX2Z
+xthHZj2xlhgMEirzJgXopAS4ywV5iRPltKMNyBQvFAwyHz6GRsTQztuorulLhFc7
+6CSXCquaMaHIz+BEukF2m1yuUsedR55+6EsZtzPXofS5H0A7D7Txmxv4sALIobE3
+9bSENy50anga07T1+s3UCs7JtOarYnQSVPWdJ3iEBkwht3uCH8Q=
+=bkKZ
 -----END PGP SIGNATURE-----

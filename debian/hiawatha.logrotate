@@ -1,0 +1,15 @@
+# "create" without arguments keeps each file's owner. That matters: Hiawatha has
+# dropped root by the time it reopens its logs and can't create files here.
+/var/log/hiawatha/*.log {
+	weekly
+	rotate 52
+	compress
+	delaycompress
+	missingok
+	notifempty
+	create
+	sharedscripts
+	postrotate
+		[ ! -s /run/hiawatha.pid ] || kill -HUP "$(cat /run/hiawatha.pid)" 2>/dev/null || true
+	endscript
+}

@@ -2,13 +2,14 @@ Source: hiawatha
 Section: httpd
 Priority: optional
 Maintainer: Chris Wadge <cwadge@tuxhelp.org>
-Build-Depends: debhelper-compat (= 13), cmake, libxml2-dev, libxslt1-dev, zlib1g-dev
+Build-Depends: debhelper-compat (= 13), cmake, libxml2-dev, libxslt1-dev, libnghttp2-dev, zlib1g-dev
 Standards-Version: 4.6.2
 Homepage: https://hiawatha.leisink.net/
 
 Package: hiawatha
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: logrotate
 Description: Advanced and secure webserver
  Hiawatha is an open source webserver with security, ease of use
  and lightweight design as its key features.

@@ -21,8 +21,13 @@ SCRIPTNAME=/etc/init.d/$NAME
 . /lib/init/vars.sh
 . /lib/lsb/init-functions
 
+# hiawatha -k catches syntax errors, wigwam the non-fatal mistakes.
+check_config() {
+    $DAEMON -k > /dev/null && /usr/sbin/wigwam -q
+}
+
 do_start() {
-    /usr/sbin/wigwam -q || return 2
+    check_config || return 2
     start-stop-daemon --start --quiet --pidfile $PIDFILE \
         --exec $DAEMON --test > /dev/null || return 1
     start-stop-daemon --start --quiet --pidfile $PIDFILE \
@@ -38,13 +43,6 @@ do_stop() {
     return "$RETVAL"
 }
 
-do_reload() {
-    /usr/sbin/wigwam -q || return 1
-    start-stop-daemon --stop --signal HUP --quiet \
-        --pidfile $PIDFILE --name $NAME
-    return 0
-}
-
 case "$1" in
     start)
         log_daemon_msg "Starting $NAME"
@@ -56,14 +54,10 @@ case "$1" in
         do_stop
         log_end_msg $?
         ;;
-    reload|force-reload)
-        log_daemon_msg "Reloading $NAME"
-        do_reload
-        log_end_msg $?
-        ;;
-    restart)
+    # No plain "reload": Hiawatha can't re-read its configuration while running.
+    restart|force-reload)
         log_daemon_msg "Restarting $NAME"
-        /usr/sbin/wigwam -q || { log_end_msg 1; exit 1; }
+        check_config || { log_end_msg 1; exit 1; }
         do_stop
         do_start
         log_end_msg $?
@@ -72,7 +66,7 @@ case "$1" in
         status_of_proc "$DAEMON" "$NAME" && exit 0 || exit $?
         ;;
     *)
-        echo "Usage: $SCRIPTNAME {start|stop|reload|force-reload|restart|status}" >&2
+        echo "Usage: $SCRIPTNAME {start|stop|restart|force-reload|status}" >&2
         exit 3
         ;;
 esac

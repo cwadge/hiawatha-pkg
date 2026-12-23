@@ -26,6 +26,8 @@ sudo apt update && sudo apt install hiawatha
 
 The service is enabled and started automatically on installation.
 
+The packages include HTTP/2 and OS sandbox support, both off by default. Turn them on with `EnableHTTP2 = yes` and `EnableSandbox = yes` in `/etc/hiawatha/hiawatha.conf`. Hiawatha can't reload its configuration while running, so apply changes with `sudo systemctl restart hiawatha`.
+
 ## Supported Platforms
 
 | Distribution       | Codename | Architecture |
@@ -39,7 +41,7 @@ The service is enabled and started automatically on installation.
 ## Security & Trust
 
 - Every package is built in a clean Docker environment from official upstream [GitLab tags](https://gitlab.com/hsleisink/hiawatha/-/tags).
-- Every package is install-tested in a pristine container of its target distro (config validated, default site served) before it is signed and published.
+- Every package is install-tested in a pristine container of its target distro (config validated, optional features present, default site served) before it is signed and published.
 - The repository's signatures, index hashes, versions and pool files are verified end to end before anything goes live, and again before a release is tagged.
 - Packages are signed with a dedicated [GPG key](https://cwadge.github.io/hiawatha-pkg/hiawatha.asc).
 - The entire build pipeline is open source and runs publicly on [GitHub Actions](https://github.com/cwadge/hiawatha-pkg/actions).

@@ -1,3 +1,19 @@
+hiawatha (12.5-2) unstable; urgency=medium
+
+  * Build with HTTP/2, OS sandbox, Monitor and Tomahawk support, matching
+    upstream's own Debian package. None of them is active until configured
+    (e.g. EnableHTTP2 = yes); previously those directives were syntax errors
+    that kept the server from starting.
+  * Rotate /var/log/hiawatha/*.log weekly via logrotate, keeping a year.
+  * Check the configuration with hiawatha -k as well as wigwam -q before
+    starting or restarting. wigwam doesn't detect syntax errors, so a typo
+    could take down a running server on an init script restart.
+  * Remove the reload action from the systemd unit and init script. Hiawatha
+    can't re-read its configuration while running: "reload" reported success
+    but only reopened the log files. Use restart to apply changes.
+
+ -- Chris Wadge <cwadge@tuxhelp.org>  Wed, 23 Dec 2026 10:43:33 -0800
+
 hiawatha (12.0-5) unstable; urgency=medium
 
   * debian/rules: fix CMAKE_INSTALL_SYSCONFDIR — was incorrectly set to

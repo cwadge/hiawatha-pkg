@@ -9,8 +9,15 @@ apt-get update -qq
 apt-get install -y -qq /debs/hiawatha_*.deb >/dev/null
 dpkg-query -W -f='installed ${Package} ${Version}\n' hiawatha
 
-echo "--- wigwam -q ---"
+echo "--- config check ---"
+hiawatha -k
 wigwam -q
+
+# Directives that only parse if the feature is compiled in (see debian/rules).
+CONF=$(mktemp -d)
+cp -R /etc/hiawatha/. "$CONF"
+printf 'EnableHTTP2 = yes\nEnableSandbox = yes\n' >> "$CONF/hiawatha.conf"
+hiawatha -c "$CONF" -k
 
 # Docker images ship a policy-rc.d that blocks postinst from starting
 # services, so start it by hand unless postinst already did.

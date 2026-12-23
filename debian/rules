@@ -5,12 +5,19 @@ include /usr/share/dpkg/architecture.mk
 %:
 	dh $@
 
+# HTTP2, SANDBOX, MONITOR and TOMAHAWK match upstream's own Debian package
+# (extra/make_debian_package). All four are inert until configured, but without
+# them their documented directives are fatal syntax errors.
 override_dh_auto_configure:
 	dh_auto_configure -- \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_SYSCONFDIR=/etc \
 		-DENABLE_TLS=ON \
 		-DENABLE_XSLT=ON \
+		-DENABLE_HTTP2=ON \
+		-DENABLE_SANDBOX=ON \
+		-DENABLE_MONITOR=ON \
+		-DENABLE_TOMAHAWK=ON \
 		-DWEBROOT_DIR=/var/www/hiawatha \
 		-DWORK_DIR=/var/lib/hiawatha \
 		-DLOG_DIR=/var/log/hiawatha

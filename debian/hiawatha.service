@@ -6,9 +6,12 @@ Documentation=man:hiawatha(1)
 [Service]
 Type=forking
 PIDFile=/run/hiawatha.pid
+# hiawatha -k catches syntax errors, wigwam the non-fatal mistakes.
+ExecStartPre=/usr/sbin/hiawatha -k
 ExecStartPre=/usr/sbin/wigwam -q
 ExecStart=/usr/sbin/hiawatha
-ExecReload=/bin/sh -c '/usr/sbin/wigwam -q && /bin/kill -HUP $MAINPID'
+# No ExecReload: Hiawatha can't re-read its configuration while running. HUP
+# only makes it reopen its log files (see debian/hiawatha.logrotate).
 KillMode=mixed
 PrivateTmp=yes
 

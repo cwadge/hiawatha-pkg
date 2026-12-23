@@ -160,6 +160,43 @@ jobs:
           path: staging/hiawatha_*.deb
           if-no-files-found: error
 
+  upstream-drift:
+    # Tell us when upstream's own Debian packaging has something ours lacks, or
+    # changed since the last release. Nothing depends on this job: drift is worth
+    # a look, but never a reason to hold back a (security) release.
+    needs: check-version
+    if: needs.check-version.outputs.build_needed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Compare with upstream's Debian packaging
+        env:
+          TAG: v${{ needs.check-version.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          UPSTREAM="$RUNNER_TEMP/upstream.git"
+          git clone -q --bare --filter=blob:none "https://gitlab.com/${UPSTREAM_GITLAB_PATH}.git" "$UPSTREAM"
+          # Compare against the version we shipped before this one, if any.
+          SHIPPED=$(git ls-remote --tags --refs origin 'v*' | sed 's|.*refs/tags/||')
+          PREV=$(printf '%s\n' "$SHIPPED" "$TAG" | sort -Vu | sed -n "/^${TAG//./\\.}\$/q;p" | tail -n1)
+          if ! git -C "$UPSTREAM" rev-parse -q --verify "refs/tags/$PREV" >/dev/null; then PREV=""; fi
+          REPORT="$RUNNER_TEMP/drift.md"
+          python3 .github/scripts/upstream-drift.py "$UPSTREAM" "$TAG" ${PREV:+"$PREV"} > "$REPORT"
+          if [ ! -s "$REPORT" ]; then echo "No drift from upstream's packaging."; exit 0; fi
+          cat "$REPORT"
+          # One issue per upstream version, however often the build is retried.
+          TITLE="Check upstream packaging changes in Hiawatha ${TAG#v}"
+          EXISTING=$(gh issue list -R "$GITHUB_REPOSITORY" --state all --search "in:title \"$TITLE\"" --json title --jq '.[].title')
+          if grep -Fxq "$TITLE" <<< "$EXISTING"; then
+            echo "Issue already exists."
+          else
+            printf '\ncc @%s\n' "$GITHUB_REPOSITORY_OWNER" >> "$REPORT"
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$REPORT"
+          fi
+
   publish-apt:
     needs: [check-version, build-debs]
     # !cancelled(): publish whatever built even if another distro's leg failed,

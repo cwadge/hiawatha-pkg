@@ -61,6 +61,7 @@ The packages include HTTP/2 and OS sandbox support, both off by default. Turn th
 
 A daily run (plus any push touching `debian/` or `.github/targets.json`) compares the latest upstream tag against what the published APT indexes actually contain, and builds only the codename/arch pairs that are missing. That one rule covers new upstream releases, packaging revisions, newly added distros and retries of failed legs. A distro that fails to build doesn't block the others; the release is only tagged once every target is published and verified.
 
+- **Staying in step with upstream:** each new release is compared with upstream's own Debian packaging (build options, dependencies, service files). If something is missing here or changed there, the run opens an issue without holding back the release.
 - **Shipping a packaging fix:** add a `debian/changelog` entry for the current upstream version with the next revision (e.g. `12.4-2`) and push. Without the revision bump, the push run warns that nothing will ship.
 - **Adding a distro:** add one entry to `.github/targets.json` and push.
 - **Retiring a distro:** remove its entry. Its packages stay available until the next release is published, which then removes them.

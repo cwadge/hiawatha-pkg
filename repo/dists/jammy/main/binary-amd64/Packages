@@ -1,17 +1,18 @@
 Package: hiawatha
-Version: 12.5-1~22.04u1
+Version: 12.5-2~22.04u1
 Architecture: amd64
 Maintainer: Chris Wadge <cwadge@tuxhelp.org>
-Installed-Size: 1803
-Depends: libc6 (>= 2.34), libcrypt1 (>= 1:4.1.0), libxml2 (>= 2.7.4), libxslt1.1 (>= 1.1.25), zlib1g (>= 1:1.2.3.3)
+Installed-Size: 1869
+Depends: libc6 (>= 2.34), libcrypt1 (>= 1:4.1.0), libnghttp2-14 (>= 1.3.0), libxml2 (>= 2.7.4), libxslt1.1 (>= 1.1.25), zlib1g (>= 1:1.2.3.3)
+Recommends: logrotate
 Homepage: https://hiawatha.leisink.net/
 Priority: optional
 Section: httpd
-Filename: pool/main/h/hiawatha/hiawatha_12.5-1~22.04u1_amd64.deb
-Size: 521566
-SHA256: e3ae26caae8f6992d9eea953bdbc03266b6b4ce9b9025915b4feed39581c2e05
-SHA1: 05764629e2aa5e60b08fab6983aa14c73c7d230f
-MD5sum: ab4abd94e334a7ec28d87f3930ea225b
+Filename: pool/main/h/hiawatha/hiawatha_12.5-2~22.04u1_amd64.deb
+Size: 554524
+SHA256: 15869769b025b68e1fcf5abda04c31a58619e1b559f3d7fff3daa2ef793f235d
+SHA1: 6f5d46b127e956c7f93f2194db45130d0d60b95b
+MD5sum: b3b62cc7de438585e0a5b9a2ea59faac
 Description: Advanced and secure webserver
  Hiawatha is an open source webserver with security, ease of use
  and lightweight design as its key features.

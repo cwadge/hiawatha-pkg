@@ -2,44 +2,44 @@
 Hash: SHA512
 
 Codename: bookworm
-Date: Wed, 23 Dec 2026 09:09:09 UTC
+Date: Wed, 23 Dec 2026 19:02:38 UTC
 Architectures: amd64 arm64
 Components: main
 Description: cwadge/hiawatha-pkg
 MD5Sum:
- 59df9c35b07273ad2a1d758a1698d5f8 711 main/binary-amd64/Packages
- f7b14b220582984b311057a1b39a7790 493 main/binary-amd64/Packages.gz
+ 1542bcdee8c3e560e9bc0adb3332c55d 759 main/binary-amd64/Packages
+ 78eb142d3c7434eadcf2a23fcc7ee613 517 main/binary-amd64/Packages.gz
  60b0806021d44505fd05c7d6164609fe 69 main/binary-amd64/Release
- aaeb6f921981fc959a72cfb99bb0dca7 711 main/binary-arm64/Packages
- d411a67e1400fd2b7b189ce41a4dac28 492 main/binary-arm64/Packages.gz
+ 3e2696ca8bfffb0d4ecba1f33f82b6ac 759 main/binary-arm64/Packages
+ 193231e731fad035559b3fdcb488c5ca 515 main/binary-arm64/Packages.gz
  9a7c9a709fdbb70f5cb78ad5ad2a748f 69 main/binary-arm64/Release
 SHA1:
- eaea0c207350ec7552ce39fb4b8cef628b32a993 711 main/binary-amd64/Packages
- 340af8eea5711fef4f7aa16f44f8618af7ffc6f7 493 main/binary-amd64/Packages.gz
+ 68473eb514c81bd5f8ff32dab890a1e1581c4df8 759 main/binary-amd64/Packages
+ 4f64dd9f3152d1fe7902d0261fb9bcfeac63cf38 517 main/binary-amd64/Packages.gz
  b09703b6cdfe9948b02ac1b57a7b6b58544f8e1f 69 main/binary-amd64/Release
- 234933cb6dff4f8e9409712869ac43d0c7922eaf 711 main/binary-arm64/Packages
- e0aa86eb2b7ae729dcf5c52e0b76de3f01f36a7c 492 main/binary-arm64/Packages.gz
+ b05ce7356b365eecc9c2df5e696cfded4552d05d 759 main/binary-arm64/Packages
+ c6b2e726cf52f3502f5cc8f37a5c0fb950abadac 515 main/binary-arm64/Packages.gz
  fc0a36b0325069a71a4fcd5263637c2e5dbc55b2 69 main/binary-arm64/Release
 SHA256:
- 76ab2a07490bb90133307f0f459c48b0f5540fcc34e00b3b646334a8879afb24 711 main/binary-amd64/Packages
- 1ee8eb8b8efb42eb05429993a6b90e953a1a98f47d8f6d8f7289b63559f9ea8c 493 main/binary-amd64/Packages.gz
+ 6c9ab3bceced79ebc39f00b2305734df46776ebb958b4ef14d54deaef0d74c87 759 main/binary-amd64/Packages
+ 0cd7af26e7cd690da9b627b0e0853a468e83760b0063dca4fccbe53acdf3f84d 517 main/binary-amd64/Packages.gz
  e2b46b50ef4e758ca76bb50354fa11a83c6193e24560a19400b5f365fad7d31a 69 main/binary-amd64/Release
- d2fbb2d592d74ee65d32dc85a5107b72859fb0105f5e1bc0ba8f6f6b74ce3396 711 main/binary-arm64/Packages
- d0f89b34f9768a1cb9f449f9fa5100da262f34e826f16dd017a112f61c790e22 492 main/binary-arm64/Packages.gz
+ 847d2578628ad2f8d99005c7a1cbcd7e3475acbd328cbf49fec7b1dba09aa35e 759 main/binary-arm64/Packages
+ 732490a8e982d2882433c773f11ef62a35915ebff0a94e8e3530b36f3a1ede68 515 main/binary-arm64/Packages.gz
  846881baddb82e63a38b10273bd5f9c40f92ced1b6d86427b57563f04868020c 69 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEeyyoPOVAaWxKyNKxgCdMOMyAzG4FAmsrj7UACgkQgCdMOMyA
-zG4Yog//TrilMJY4wO2cNNe9Y8W4CK+lZck9mymgj/S3sj7J9bw5YlFVgl+UNwDh
-HZW6Uj4q6fVCH5xWZIYTdNuKuFD22w89GpMSZt9wU+3vMvgKEfnKBdBgfdVJLzRE
-LUyMXEDPe0N6Llz7j+b/6ngo9MvYeH0RKxz9M7lXSthDoenqQZV6DfQHJOcZqhq0
-Vk9KBDguNcLo3QoVkKB32CPSUCoIcZ2b8kTaGGuT6kzQ473037zF43o0EwH747Mo
-55KfUems7tlNAWwezP3TU1oAXTN5y2kJj5c707B8fzsu5uUYoTLF1vCRbQm90uDT
-0fdac7t1ILDmAwNGmWLJk0INo9THwrqS3Ei4m95LEXK4pADxtSEEWJhLGb1KwofQ
-E4YOzAeanpZCOAEin5x75iEOdnxMXBfWPrhxQNrdWSaa/D8sEsgsmk93LtP7IRGu
-Wb47bBu0yCEug3wmpPqDV4k3CyyaVcUYMu7Ad0ytwyS9Y1w7tSags+oVTg5rwjVw
-2JwjB5RTrRiuqNWoYZdZ78spmhKxxJ4x5Mzd+zYaPQiAk5GY6QHDcC0e4ClZCgGi
-yfGpPyeguKbbjzh27JV5HDjIdCCUiG/citgy53fbW1RdjdWJ5bHZAHQp+AJouwle
-Thp9/PmVxY5btj5VlPrzXrT6zs129jr0oB7CbRu4+vybChJM7oU=
-=sQ4V
+iQIzBAEBCgAdFiEEeyyoPOVAaWxKyNKxgCdMOMyAzG4FAmssGs4ACgkQgCdMOMyA
+zG62xg/+IowThN5qLa9urgxRtMFe5j5zXej3FkVokdJz7obcvO+n8iPwekNNXZyb
+ABkXBMY6Cx2s7dvpsVHnKiAK7WyuttAWE8UK3Rst/arH6IcwOADLSoRvrQHq+Ldp
+/KQdObQMTp0TEuY5B2Tuj4Z6Opo3iz89O4MEqIHfUT2DpptSOpfexqhVddfCDWmK
+ZwzXIwxCpt395lyWAZbZ6lYOj/5MO0u3JxPhrU/AgRioHxRbkWUWnjfawrx5abRZ
+u0lFJx/unRVPM4CRnFUZcqYBJPGKxLQp7z4pLE7VvgLsVikb4s/zTqmY7BVcUj82
+vAVnv2KThsfTxf7KldihMYtO4Dtq/5b+wbKxV1UMIhDbpZho7iMwvUNGvwMyHx7h
+NoOK/53JddiZagfBiRRNnvp0Zz6FW1w0hz6I+aAHY+DYVB4nzA7UosXkMFpCdExV
+AAzQVPpCgENDReSsSNAfx8Tcu8cnWoIOJFK7vDe23n47PYLjZ+gAixe/YbsNPiyf
+J92AjRG0nJBKdPI1NfPgA2hkptnCRxXTbhFDxla5Xr2pILopvMlEzAKIi8q2D8Fv
+Cu0FOa4D9Cljk+usGRxU2uYBvY466v1ZWBqQG8pXF4TgfEQKaww7r5FusO1A3H0q
+aEWQoocG4BDjZ67MUNFQpJL51F06Actqtwg6uiTDu9VC32PFjfw=
+=QTv2
 -----END PGP SIGNATURE-----

@@ -1,5 +1,5 @@
 Codename: bookworm
-Date: Wed, 23 Dec 2026 09:05:59 UTC
+Date: Wed, 23 Dec 2026 09:06:04 UTC
 Architectures: amd64 arm64
 Components: main
 Description: cwadge/hiawatha-pkg
@@ -7,20 +7,20 @@ MD5Sum:
  59df9c35b07273ad2a1d758a1698d5f8 711 main/binary-amd64/Packages
  f7b14b220582984b311057a1b39a7790 493 main/binary-amd64/Packages.gz
  60b0806021d44505fd05c7d6164609fe 69 main/binary-amd64/Release
- 2b35b683ef9ba7e38d9965fb58c11831 717 main/binary-arm64/Packages
- 3f74bb763bd6cd405ee04c10f95a96ff 495 main/binary-arm64/Packages.gz
+ aaeb6f921981fc959a72cfb99bb0dca7 711 main/binary-arm64/Packages
+ d411a67e1400fd2b7b189ce41a4dac28 492 main/binary-arm64/Packages.gz
  9a7c9a709fdbb70f5cb78ad5ad2a748f 69 main/binary-arm64/Release
 SHA1:
  eaea0c207350ec7552ce39fb4b8cef628b32a993 711 main/binary-amd64/Packages
  340af8eea5711fef4f7aa16f44f8618af7ffc6f7 493 main/binary-amd64/Packages.gz
  b09703b6cdfe9948b02ac1b57a7b6b58544f8e1f 69 main/binary-amd64/Release
- d17e7084bb794cef8465f7694481bcd297ac5099 717 main/binary-arm64/Packages
- 6e28f631aea552cbd856ae415b13e1bc48db4da2 495 main/binary-arm64/Packages.gz
+ 234933cb6dff4f8e9409712869ac43d0c7922eaf 711 main/binary-arm64/Packages
+ e0aa86eb2b7ae729dcf5c52e0b76de3f01f36a7c 492 main/binary-arm64/Packages.gz
  fc0a36b0325069a71a4fcd5263637c2e5dbc55b2 69 main/binary-arm64/Release
 SHA256:
  76ab2a07490bb90133307f0f459c48b0f5540fcc34e00b3b646334a8879afb24 711 main/binary-amd64/Packages
  1ee8eb8b8efb42eb05429993a6b90e953a1a98f47d8f6d8f7289b63559f9ea8c 493 main/binary-amd64/Packages.gz
  e2b46b50ef4e758ca76bb50354fa11a83c6193e24560a19400b5f365fad7d31a 69 main/binary-amd64/Release
- 9ff2ed0c79ffedc00d85fa3eb010ffbc053c5ebf20bde8d0d9bb4d9e79b07df8 717 main/binary-arm64/Packages
- 3fc506777c2bd53aef3bcd3ca25450a591dbfd67a4271cbbef4e2eb96672ddf2 495 main/binary-arm64/Packages.gz
+ d2fbb2d592d74ee65d32dc85a5107b72859fb0105f5e1bc0ba8f6f6b74ce3396 711 main/binary-arm64/Packages
+ d0f89b34f9768a1cb9f449f9fa5100da262f34e826f16dd017a112f61c790e22 492 main/binary-arm64/Packages.gz
  846881baddb82e63a38b10273bd5f9c40f92ced1b6d86427b57563f04868020c 69 main/binary-arm64/Release

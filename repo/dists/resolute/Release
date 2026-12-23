@@ -1,25 +1,25 @@
 Codename: resolute
-Date: Wed, 23 Dec 2026 09:06:05 UTC
+Date: Wed, 23 Dec 2026 09:07:04 UTC
 Architectures: amd64 arm64
 Components: main
 Description: cwadge/hiawatha-pkg
 MD5Sum:
- 2ed71bf8dd8d652633009b36b56dfba7 715 main/binary-amd64/Packages
- 9faa0ea858692b9fda81b5fee8953db4 495 main/binary-amd64/Packages.gz
+ ba36a1c0ac8de1ca8c9dcd7a69cedbeb 715 main/binary-amd64/Packages
+ 07cb087e6fa31eee9c08bd74e3499b68 495 main/binary-amd64/Packages.gz
  60b0806021d44505fd05c7d6164609fe 69 main/binary-amd64/Release
  02bb08f6b9a2531cb76917ce55439b4f 715 main/binary-arm64/Packages
  43a5c88c1858a4cad9192704ceb16fc4 490 main/binary-arm64/Packages.gz
  9a7c9a709fdbb70f5cb78ad5ad2a748f 69 main/binary-arm64/Release
 SHA1:
- 9446cc54b5080dee1db6f8d8761d3ed4e2901396 715 main/binary-amd64/Packages
- ec80bd39bae1129fbe08103b5634a38fb611222b 495 main/binary-amd64/Packages.gz
+ 0ccef18cad1e9a8cdf9cf7c1fe913093c690f5aa 715 main/binary-amd64/Packages
+ 1aa7c3974ac29763e85aa2640be4a0719093148c 495 main/binary-amd64/Packages.gz
  b09703b6cdfe9948b02ac1b57a7b6b58544f8e1f 69 main/binary-amd64/Release
  3a567670f63881b8b6054450d058287699e81abc 715 main/binary-arm64/Packages
  40b8a4b1db1a2e7e00c0a580e6ebb1ce8e00bc83 490 main/binary-arm64/Packages.gz
  fc0a36b0325069a71a4fcd5263637c2e5dbc55b2 69 main/binary-arm64/Release
 SHA256:
- 6d1e5073ac4191d6a4c2f380bcb935e4c506772129e3a62523a81ff1fafeecc2 715 main/binary-amd64/Packages
- 99a375687bba9d6cb6f5f0211bd44bc4ff0c61f84cb9d242b09bebf77d8501f8 495 main/binary-amd64/Packages.gz
+ b14e77d4770df2e88af7cf504bb690177d97f7f6f5affed10ee007ddebffc278 715 main/binary-amd64/Packages
+ dfd7d0eef423788932ccbe762f60d2cff8ca6ddb140d24d7fba1f7be43e17efd 495 main/binary-amd64/Packages.gz
  e2b46b50ef4e758ca76bb50354fa11a83c6193e24560a19400b5f365fad7d31a 69 main/binary-amd64/Release
  d53e0b37d6cd6e9819fe110acf27fe781da8acd8ba3867367459774c269c3599 715 main/binary-arm64/Packages
  bf1a781ff3618368bfc03b71f1dd968b5e540a6540f33ac884e43af35a9bad68 490 main/binary-arm64/Packages.gz

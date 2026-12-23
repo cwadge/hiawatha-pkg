@@ -83,6 +83,7 @@ jobs:
         id: plan
         env:
           TAG: ${{ steps.upstream.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           # The published Packages indexes are the source of truth (see
           # plan.py). Missing gh-pages (fresh fork) just means "build all".
@@ -90,10 +91,13 @@ jobs:
           if git fetch --depth=1 origin gh-pages 2>/dev/null; then REF=FETCH_HEAD; fi
           python3 .github/scripts/plan.py "$TAG" "$REF" | tee -a "$GITHUB_OUTPUT"
           # finalize (verify, homepage, tag) also runs when nothing needs
-          # building but the release was never tagged — e.g. a broken distro
-          # was dropped from targets.json and everything left is published.
+          # building but the tag or GitHub Release is missing — e.g. a broken
+          # distro was dropped from targets.json and everything left is
+          # published, or creating the Release failed last time.
           BUILD=$(sed -n 's/^build_needed=//p' "$GITHUB_OUTPUT" | tail -n1)
-          if [ "$BUILD" = true ] || ! git ls-remote --exit-code --tags origin "refs/tags/v${TAG}" >/dev/null; then
+          if [ "$BUILD" = true ] \
+            || ! git ls-remote --exit-code --tags origin "refs/tags/v${TAG}" >/dev/null \
+            || ! gh release view "v${TAG}" -R "$GITHUB_REPOSITORY" >/dev/null; then
             echo "finalize_needed=true" >> "$GITHUB_OUTPUT"
           else
             echo "finalize_needed=false" >> "$GITHUB_OUTPUT"
@@ -290,6 +294,30 @@ jobs:
           if git ls-remote --exit-code --tags origin "refs/tags/v${TAG}" >/dev/null; then
             echo "Tag v${TAG} already exists."
           else
-            git tag "v${TAG}"
+            # Annotated, with upstream's ChangeLog entry as the message. A
+            # lightweight tag has no message, so GitHub would show whatever
+            # commit happened to be at the tip of main.
+            python3 .github/scripts/tag-message.py "$TAG" "$VERSION" \
+              gh-pages-branch/repo/pool/main/h/hiawatha/hiawatha_"${VERSION}"~*.deb \
+              > "$RUNNER_TEMP/tag-message"
+            git tag -a --cleanup=whitespace -F "$RUNNER_TEMP/tag-message" "v${TAG}"
             git push origin "v${TAG}"
+          fi
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The debs live in the APT repo, not here, so point visitors at it.
+          PAGES_URL="https://${{ github.repository_owner }}.github.io/${GITHUB_REPOSITORY#*/}"
+          NOTES="$RUNNER_TEMP/release-notes.md"
+          python3 .github/scripts/tag-message.py --markdown "$TAG" "$VERSION" \
+            gh-pages-branch/repo/pool/main/h/hiawatha/hiawatha_"${VERSION}"~*.deb > "$NOTES"
+          printf '\nInstall or upgrade from the APT repository: %s/\n' "$PAGES_URL" >> "$NOTES"
+          # A packaging-only bump (12.5-1 -> 12.5-2) refreshes the notes of the
+          # existing Release, so the package version shown stays right.
+          if gh release view "v${TAG}" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "v${TAG}" -R "$GITHUB_REPOSITORY" --notes-file "$NOTES"
+          else
+            gh release create "v${TAG}" -R "$GITHUB_REPOSITORY" --verify-tag \
+              --latest --title "Hiawatha ${TAG}" --notes-file "$NOTES"
           fi

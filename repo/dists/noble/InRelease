@@ -2,7 +2,7 @@
 Hash: SHA512
 
 Codename: noble
-Date: Thu, 12 Nov 2026 19:42:25 UTC
+Date: Wed, 23 Dec 2026 09:05:00 UTC
 Architectures: amd64 arm64
 Components: main
 Description: cwadge/hiawatha-pkg
@@ -29,17 +29,17 @@ SHA256:
  846881baddb82e63a38b10273bd5f9c40f92ced1b6d86427b57563f04868020c 69 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEeyyoPOVAaWxKyNKxgCdMOMyAzG4FAmr2FqEACgkQgCdMOMyA
-zG4CGw//RcTFC8RZuUImswt8oHZumSba71gdM7k/DoHaZLUBpgMv/r65pu69+IdF
-XAfmx8PeF5hj296jdAzMHOviaLIPkPGhcik1MS66bl2rb8xHgHgn9gNPcze3MMJa
-eB15B/yzfjKcB0L2+JDlfCPfNwXFp7n/Zcwk11haWA7QRrdogFgUHbSRxNvK3ZcQ
-a57QLzCXATDBiq0tdJCeQSSR3gCC0oehkllgU9hMZG6+XUlYLodmwUX0o5BaYV7x
-USF2gaMBv9XdkPdD9yCAupBflDjyBhhjY2lkNuy7dj33Fmgdohw42f5/C3qeKcT8
-Akn3EaPtL2g+ieEs89m+P7Do2tYx92cTJb8bCEyl/65doWd11JVYQF4oDdrzgnpw
-PuvaLc9XWfZFBGGkj/bIgASTY128aZxoa3i1Qrc0n7ssbKtouF9QFCWROOuVGZfa
-A8cL6c6xdNTjq4g/6BUw+0NZwzPEhg88HmtJO33f7+co1uGxxqnkcExJQM3LgQJj
-qqu6tGpZcPW3RVR8UuYsczWytfrXyM9bF6N8LgRNxgv2IYoWQ+baJ0cRgxro6I8i
-i8Km8nJz0lzg6qy0Tui/t8/W0yTj3c/Ja7CaidIED19SpMJq3dDr45Jy78a5Dhfg
-7xolr4IZ+213UqXNoilFd32c3ADJ1amudzWOK9UvMvvTXaKgmTQ=
-=QYzN
+iQIzBAEBCgAdFiEEeyyoPOVAaWxKyNKxgCdMOMyAzG4FAmsrjrwACgkQgCdMOMyA
+zG4zLw/+J/XVWibkIjjWMGIYtRhyac/90E7VHh4dbWQM5fVV1hxaxEQWQP/DWe3S
+deY6z9rJS6wF+3HeiNDDgGay4WGpG1GYIJuLXyhojXB5onIz58nqfkJWDiO7Ju7q
+e/rCbYOxq6QM+98VRXzmolgacZ7QneZpFzaqgepjOriZIUZs+b39hGAVz5eAojPa
+CqgDtO9tQ75EDHxMQQPCw8xu+XbwsyBOunS2sTT0eH5tOMcPm5GdyqGGhVY1yzCS
+eiN3K5skNnR/71QV8pfHZJn9VHR6J35DBf4QdyVAVN4b1IvX6BEvpcaS5LL6gJHE
+jf8lkddwvjsyplOthsFppBm1wHqI2Xus+QCFGunPkXqR1klRW5VCAaZodlf5uwad
+1wj4Lozz2118NUjLyfBNK8pq1nekAHsIZ0Ol4Iit4rgakQtavnE0Z1wpIj6wS4Y1
+xfXMp372N3B53ImPN/HQsK0Qxr6rhsgPhYgbtHIi2wh+BOAI1q85lIqYTlpvacs6
+HFQhGI7qxJpWWq0gvo/svHd7CWww1XeefoYExtDEl1p+Q9Um4jXFmGKFsmkUK5mO
+mPhRyRQ5yVZOFgqpBbR9n8urg0Q78AbGcS20AIddzVB3ebNnFw5BtcY2zFfqqanb
+KPafICMJGyaT6eMb9hecM7rhsHP7+pYe0Pq7eXXyBS9CayGKiTQ=
+=Mk2k
 -----END PGP SIGNATURE-----

@@ -2,7 +2,7 @@
 Hash: SHA512
 
 Codename: resolute
-Date: Wed, 23 Dec 2026 09:09:05 UTC
+Date: Wed, 23 Dec 2026 09:09:09 UTC
 Architectures: amd64 arm64
 Components: main
 Description: cwadge/hiawatha-pkg
@@ -29,17 +29,17 @@ SHA256:
  846881baddb82e63a38b10273bd5f9c40f92ced1b6d86427b57563f04868020c 69 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEeyyoPOVAaWxKyNKxgCdMOMyAzG4FAmsrj7EACgkQgCdMOMyA
-zG4jfw//SNd31z2VVQjgjnEQLeZOjQGeRPlQQm8j9akfAgNEtdVJv9LApWZyOxjj
-FaOCDq4Nlsyvwg3/o5tiTzr7d38hLPzZW70ZhTMeeFEmr4kaeSOIY2l0Qg5H1Alb
-vsGSRp855lcSJxkVkxKthim3a/Orh7gFOPiljehxc3f2ZvPYU1Sesma3QSUHwStR
-DT0zpk368qTAorvLckIHZCuO/o4D85GZ7ei1mbh2Z6SCB6xcxKw43mrj707Qz86i
-3pjqk6k/sW2uedvQAtamnGKbjNrjr42qvdH8d+Qmb5f90TCgYuSbcDaI0cv/sY3P
-FxuvDEOZwX664lIBjB61qvDeuEyPfehcKj1hiDNNoSfWQaew7Fo5Dtoqd3Cn8ol1
-8FZzeB8fAUwRfEYAyxtC+lbphuz7Owuj/geZlRJcOjaj9h/9o5sS/bo1FldCsJMF
-HGPpiy+C++t8FEjCsXjN8viZAyJOYgiBc04rFjb3fLDD5IEj7AwvnqmBEkxF3iZg
-hePh5Rt51doyw/srkFkEYZD+YCXHX6QCVJ544kCu4MyCDltEvNMKNNV7i7C+9p5k
-hR22Ti8eVe3DGUDmKn5wOBI11VxFGurWSHfG2qPC/5HLQTEMx2wJlTMOYht/Lz5U
-qPojHb5SnoPpdXAEra7dExbD057HDpkAakZnwp/aeK9Z/F2wK1A=
-=L7Ue
+iQIzBAEBCgAdFiEEeyyoPOVAaWxKyNKxgCdMOMyAzG4FAmsrj7UACgkQgCdMOMyA
+zG6H2A//Tb7hvRysWwsspZFU4RJ35OcfS/voDEbh5CXThNM8ZyzTq0LYypqJ3BnJ
+oWv7TDNzC1CpWzPInTOlh1ROlz5LBpqjHVfWMUrCozxWvfq5nsvgdsUPfQl2ZB/w
+o+s6cKsPxBCA4jlu+XGkObI9v1Ey/T8t2gmrXZwDNpmT2/LcvtDBygnuWIaARFOG
+ua7/CZMVzVVOQQv7UmbA/bkWctXDU1Mj6Zug9jTAuBsDqeYyMu0ZIfzskPiPPGmd
+QClf2M9DLvhO+hVaiMQ9MqQxsjhnWV3JcImskW2hVVMpgAvI72mxxxrCFNLAmu8s
+L/LPE8yQw76JSHqqh07HsMxqkDiFhgzRj2ZQqVVyVd94qB3y283ikvY9NIXABlAo
+mxyhqsY5tIimdbal2HtXRlnfWkthnr51VnLaLQeSlOmttC/9+IF1SRL3c+gD1/He
+pTy6xg/tZMT8NyhFWejuhRacFsSmro+f5+VUvcNDKkxxPTiwmqcFwsmRsRksHJTM
+111Zt6nS57oszk+q09XY9GYS2qzncwF/AlhAqOjRI83sz1z97DJfgozzl2xiLt50
+dr8SwKzBhpTzDyMqXbbFUq8XcVueHPhm558M7RnXFv4W+P1lCc2tntKWGgiyLzLF
+xUI7NYVuvS+MwbPkgdp9vytWcQw7UhQc/OMaTAn5da94KWTSl1A=
+=Uuae
 -----END PGP SIGNATURE-----

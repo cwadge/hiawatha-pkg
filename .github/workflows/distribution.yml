@@ -17,13 +17,13 @@ on:
 permissions:
   contents: read
 
-# Serialize runs (schedule vs. manual vs. push). Never cancel mid-run: a
-# half-finished publish/tag would leave the repo inconsistent.
 # Explicit bash = -eo pipefail (the implicit default is plain -e).
 defaults:
   run:
     shell: bash
 
+# Serialize runs (schedule vs. manual vs. push). Never cancel mid-run: a
+# half-finished publish/tag would leave the repo inconsistent.
 concurrency:
   group: distribution-hub
   cancel-in-progress: false
@@ -167,82 +167,48 @@ jobs:
     # every leg to succeed, so the release isn't tagged and tomorrow's run
     # retries only the missing pairs (and the failure email keeps coming).
     if: ${{ !cancelled() && needs.check-version.outputs.build_needed == 'true' }}
-    strategy:
-      fail-fast: false
-      max-parallel: 1  # serialize gh-pages pushes between codenames
-      matrix:
-        codename: ${{ fromJSON(needs.check-version.outputs.publish_codenames) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: write
     steps:
       - uses: actions/checkout@v6
-      - name: Download debs for ${{ matrix.codename }}
+      - name: Download debs
         uses: actions/download-artifact@v7
-        # A codename whose builds all failed has no artifacts; that's handled
-        # (both publish steps skip), not an error.
-        continue-on-error: true
         with:
           path: debs
-          pattern: deb-${{ matrix.codename }}-*
+          pattern: deb-*
           merge-multiple: true
-      - name: Resolve deb paths and repo config
-        id: debs
+      - name: Check for built packages
         run: |
-          shopt -s nullglob
-          AMD64=(debs/*_amd64.deb) ARM64=(debs/*_arm64.deb)
-          {
-            echo "amd64=${AMD64[0]:-}"
-            echo "arm64=${ARM64[0]:-}"
-            echo 'codenames<<EOF'; jq -r '.targets[].codename' .github/targets.json; echo 'EOF'
-            echo 'arches<<EOF';    jq -r '.arches[]'           .github/targets.json; echo 'EOF'
-          } >> "$GITHUB_OUTPUT"
-          echo "--- downloaded debs ---"
-          ls -lh debs/ 2>/dev/null || echo "(none)"
-      - name: Stage git credentials for Docker action
-        # The apt-repo-action container gets HOME=/home/runner from the runner,
-        # so git inside it can't find credentials and falls back to a TTY prompt
-        # (ENXIO). Embed auth via http.extraHeader in a gitconfig on the
-        # _github_home mount and point GIT_CONFIG_GLOBAL at it.
+          ls -lh debs/hiawatha_*.deb || { echo "::error::Nothing to publish: no package was built"; exit 1; }
+      - name: Check out gh-pages alongside main
         run: |
-          GH_HOME="${RUNNER_TEMP}/_github_home"
-          mkdir -p "$GH_HOME"
-          BASIC=$(printf 'x-access-token:%s' "${{ secrets.GITHUB_TOKEN }}" | base64 -w0)
-          git config --file "$GH_HOME/.gitconfig" \
-            http.https://github.com/.extraHeader "AUTHORIZATION: basic ${BASIC}"
-          chmod 600 "$GH_HOME/.gitconfig"
-          echo "GIT_CONFIG_GLOBAL=/github/home/.gitconfig" >> "$GITHUB_ENV"
-      # NOTE: apt-repo-action skips (exit 0) any version/arch/codename it has
-      # published before ("loop detection"), so re-publishing is idempotent.
-      # It also ignores reprepro's exit codes — finalize's verify step is what
-      # catches a failed include/export.
-      - name: Publish ${{ matrix.codename }} amd64
-        if: steps.debs.outputs.amd64 != ''
-        # Pinned to a commit SHA: this action receives the GPG signing key.
-        # Re-pin deliberately after auditing upstream changes.
-        uses: MauroDruwel/apt-repo-action@2ced6fde712c7fe3f572e2e611a4f2a879d86595 # v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          repo_supported_version: ${{ steps.debs.outputs.codenames }}
-          repo_supported_arch: ${{ steps.debs.outputs.arches }}
-          private_key: ${{ secrets.GPG_PRIVATE_KEY }}
-          public_key: ${{ secrets.GPG_PUBLIC_KEY }}
-          file: ${{ steps.debs.outputs.amd64 }}
-          file_target_version: ${{ matrix.codename }}
-          target_repository: ${{ github.repository }}
-      - name: Publish ${{ matrix.codename }} arm64
-        if: steps.debs.outputs.arm64 != ''
-        uses: MauroDruwel/apt-repo-action@2ced6fde712c7fe3f572e2e611a4f2a879d86595 # v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          repo_supported_version: ${{ steps.debs.outputs.codenames }}
-          repo_supported_arch: ${{ steps.debs.outputs.arches }}
-          private_key: ${{ secrets.GPG_PRIVATE_KEY }}
-          public_key: ${{ secrets.GPG_PUBLIC_KEY }}
-          file: ${{ steps.debs.outputs.arm64 }}
-          file_target_version: ${{ matrix.codename }}
-          target_repository: ${{ github.repository }}
+          git config user.name "$GIT_AUTHOR_NAME"
+          git config user.email "$GIT_AUTHOR_EMAIL"
+          if git fetch --depth=1 origin gh-pages; then
+            git worktree add -B gh-pages gh-pages-branch FETCH_HEAD
+          else
+            git worktree add --orphan -b gh-pages gh-pages-branch   # fresh fork
+          fi
+      - name: Install reprepro
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends reprepro
+      - name: Add packages and sign the repo
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: bash .github/scripts/publish.sh gh-pages-branch "$GPG_KEY_FILENAME" debs/hiawatha_*.deb
+      - name: Verify, then push
+        env:
+          VERSION: ${{ needs.check-version.outputs.version }}
+        run: |
+          python3 .github/scripts/verify-repo.py gh-pages-branch/repo "$GPG_KEY_FILENAME" "$VERSION" debs/hiawatha_*.deb
+          cd gh-pages-branch
+          git add -A repo
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Update apt repo [v${VERSION}]"
+            git push origin gh-pages
+          fi
 
   finalize:
     # Runs only if no build or publish leg failed (skipped is fine: nothing to
@@ -280,7 +246,8 @@ jobs:
           touch .nojekyll
           # gh-pages was originally branched from main; drop the stale copies of
           # the pipeline/packaging that otherwise get served on the Pages site.
-          # (public.key is written by apt-repo-action and must stay.)
+          # (public.key is the old name of the signing key and must stay: early
+          # users may still fetch it.)
           git rm -r -q --ignore-unmatch .github arch debian
           git add .nojekyll "$GPG_KEY_FILENAME" index.html repo/index.html
           if ! git diff --cached --quiet; then

@@ -40,7 +40,7 @@ The service is enabled and started automatically on installation.
 
 - Every package is built in a clean Docker environment from official upstream [GitLab tags](https://gitlab.com/hsleisink/hiawatha/-/tags).
 - Every package is install-tested in a pristine container of its target distro (config validated, default site served) before it is signed and published.
-- After publishing, the repository's signatures, index hashes, versions and pool files are verified end to end before a release is tagged.
+- The repository's signatures, index hashes, versions and pool files are verified end to end before anything goes live, and again before a release is tagged.
 - Packages are signed with a dedicated [GPG key](https://cwadge.github.io/hiawatha-pkg/hiawatha.asc).
 - The entire build pipeline is open source and runs publicly on [GitHub Actions](https://github.com/cwadge/hiawatha-pkg/actions).
 - Source for this packaging repo: [github.com/cwadge/hiawatha-pkg](https://github.com/cwadge/hiawatha-pkg)
@@ -61,7 +61,7 @@ A daily run (plus any push touching `debian/` or `.github/targets.json`) compare
 
 - **Shipping a packaging fix:** add a `debian/changelog` entry for the current upstream version with the next revision (e.g. `12.4-2`) and push. Without the revision bump, the push run warns that nothing will ship.
 - **Adding a distro:** add one entry to `.github/targets.json` and push.
-- **Retiring a distro:** remove its entry. reprepro may then insist on a one-time `reprepro -b repo clearvanished` on the gh-pages branch; if so, the post-publish verification fails loudly rather than silently.
+- **Retiring a distro:** remove its entry. Its packages stay available until the next release is published, which then removes them.
 
 ## Contributing
 

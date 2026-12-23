@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """End-to-end check of the published APT repo, as apt would see it.
 
-Usage: verify-repo.py <repo_dir> <armored_public_key> <version>
+Usage: verify-repo.py <repo_dir> <armored_public_key> <version> [<deb>...]
+
+Without debs, every target must be at <version>. With debs, only the targets
+those debs belong to must be; the others may still be on an older version (their
+build failed) or absent (new distro), but whatever they do have must be intact.
 
 For every (codename, arch) in .github/targets.json:
   1. InRelease carries a valid signature from our key (via gpgv).
@@ -9,11 +13,8 @@ For every (codename, arch) in .github/targets.json:
   3. Packages lists hiawatha at exactly <version><suffix>.
   4. The pool file it points at exists and matches the indexed SHA256/Size.
 
-Why this exists: apt-repo-action runs reprepro via os.system() and ignores its
-exit codes, then commits and pushes regardless, recording the version in its
-"loop detection" metadata. A failed include/export would therefore show a green
-run AND be skipped on every retry. This turns that into a loud failure before
-the release is tagged.
+Runs twice: on the new repo before it is pushed, so nothing broken goes live,
+and on what was actually published before the release is tagged.
 """
 
 import hashlib
@@ -71,7 +72,7 @@ def hiawatha_stanza(packages_text):
     return None
 
 
-def check(repo, keyring, codename, arch, expected):
+def check(repo, keyring, codename, arch, expected, required):
     dist = os.path.join(repo, "dists", codename)
     rel = signed_release(os.path.join(dist, "InRelease"), keyring)
     sums = sha256_section(rel)
@@ -87,8 +88,10 @@ def check(repo, keyring, codename, arch, expected):
     with open(os.path.join(dist, "main", f"binary-{arch}", "Packages"), encoding="utf-8") as fh:
         pkg = hiawatha_stanza(fh.read())
     if pkg is None:
+        if not required:
+            return "not published yet"
         raise ValueError("hiawatha not present in Packages")
-    if pkg.get("Version") != expected:
+    if required and pkg.get("Version") != expected:
         raise ValueError(f"Packages has {pkg.get('Version')}, expected {expected}")
 
     deb = os.path.join(repo, pkg["Filename"])
@@ -96,12 +99,14 @@ def check(repo, keyring, codename, arch, expected):
         raise ValueError(f"pool file missing: {pkg['Filename']}")
     if os.path.getsize(deb) != int(pkg["Size"]) or sha256(deb) != pkg["SHA256"]:
         raise ValueError(f"pool file does not match index: {pkg['Filename']}")
+    return pkg["Version"]
 
 
 def main():
-    if len(sys.argv) != 4:
-        sys.exit(f"Usage: {sys.argv[0]} <repo_dir> <armored_public_key> <version>")
-    repo, key, version = sys.argv[1:]
+    if len(sys.argv) < 4:
+        sys.exit(f"Usage: {sys.argv[0]} <repo_dir> <armored_public_key> <version> [<deb>...]")
+    repo, key, version = sys.argv[1:4]
+    debs = {os.path.basename(d) for d in sys.argv[4:]}
 
     with open(TARGETS_FILE, encoding="utf-8") as fh:
         cfg = json.load(fh)
@@ -116,8 +121,9 @@ def main():
                 expected = f"{version}{t['suffix']}"
                 label = f"{t['codename']}/{arch}"
                 try:
-                    check(repo, keyring, t["codename"], arch, expected)
-                    print(f"  OK    {label:<16} {expected}")
+                    required = not debs or f"hiawatha_{expected}_{arch}.deb" in debs
+                    found = check(repo, keyring, t["codename"], arch, expected, required)
+                    print(f"  OK    {label:<16} {found}")
                 except (OSError, ValueError, KeyError) as exc:
                     failures += 1
                     print(f"::error title=APT repo verification::{label}: {exc}")
